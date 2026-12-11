@@ -1,0 +1,18 @@
+﻿schema_version: 1
+project_id: sierra-point
+product_goal:
+  id: pg_sierra-point
+  outcome: An RTS where winners are not simply whoever clicks faster: military base-building the player can actually enjoy, with cool-looking action. Previously known as Sierra-Point.
+roadmap:
+  - id: m_sierra-point_playable_loop
+    title: First agent-delivered playable increments
+    outcome: A bounded playable increment with engine-appropriate build or smoke evidence merged through a reviewed pull request.
+    exit_evidence:
+      - Canonical PRODUCT, plan and agent-tools present.
+      - One bounded increment merged with verification evidence attached.
+current:
+  milestone: m_sierra-point_playable_loop
+  sprint_goal:
+    id: sg_sierra-point_playable_loop
+    milestone: m_sierra-point_playable_loop
+    outcome: An RTS where winners are not simply whoever clicks faster: military base-building the player can actually enjoy, with cool-looking action. Previously known as Sierra-Point. Deliver the smallest next playable slice with evidence.
