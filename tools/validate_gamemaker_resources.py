@@ -2,8 +2,10 @@
 """Fail when a GameMaker .yy/.yyp resource path does not resolve on disk.
 
 GameMaker writes lenient JSON (trailing commas), so this scanner uses a
-regex over file text instead of a strict JSON parser. Agents run it
-headlessly without opening GameMaker Studio. Exit 1 lists missing paths.
+regex over file text instead of a strict JSON parser. Folder entries
+(folders/...) are virtual metadata inside the .yyp and are skipped.
+Agents run it headlessly without opening GameMaker Studio.
+Exit 1 lists missing paths.
 """
 import re
 import sys
@@ -12,7 +14,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 projects = sorted(root.rglob("*.yyp"))
 pattern = re.compile(
-    r'"((?:folders|sprites|objects|scripts|rooms|sounds|fonts|paths|timelines|shaders|notes|extensions|datafiles|tilesets|options)/[^"]+)"'
+    r'"((?!folders/)(?:sprites|objects|scripts|rooms|sounds|fonts|paths|timelines|shaders|notes|extensions|datafiles|tilesets|options)/[^"]+)"'
 )
 extensions = (".yy", ".png", ".gml", ".txt", ".ogg", ".wav", ".mp3", ".json", ".csv", ".vert", ".frag", ".fsh", ".vsh")
 missing = set()
