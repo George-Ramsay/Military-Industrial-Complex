@@ -1,0 +1,13 @@
+﻿{
+    "schemaVersion":  1,
+    "summary":  "Military Industrial Complex registration baseline. Only commands verified present in this repository are listed; the first playable-loop milestone may add engine verification.",
+    "doctor":  "git diff --check HEAD~1 HEAD",
+    "tools":  [
+                  {
+                      "command":  "git diff --check HEAD~1 HEAD",
+                      "name":  "git-hygiene",
+                      "access":  "verify",
+                      "purpose":  "Verify the change has no whitespace errors before review."
+                  }
+              ]
+}
